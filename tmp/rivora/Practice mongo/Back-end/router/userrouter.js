@@ -1,0 +1,15 @@
+const express = require("express");
+const { registor, login, validator, me } = require("../controller/usercontrol");
+const admin = require("../middleware/check");
+const { add, get, one, update, Delete } = require("../controller/product");
+const { registerValidation, validate } = require("../middleware/validationmid");
+const router = express.Router();
+router.post("/registor", registerValidation, validate, registor);
+router.post("/login", login);
+router.get("/me", validator, me);
+router.get("/products", get);
+router.get("/products/:id", one);
+router.post("/products", validator, admin, add);
+router.patch("/products/:id", validator, admin, update);
+router.delete("/products/:id", validator, admin, Delete);
+module.exports = { U_router: router };
